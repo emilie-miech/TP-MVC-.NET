@@ -1,0 +1,14 @@
+﻿
+
+.image {
+    width: 150px;
+    height: 150px;
+    display: inline-block;
+    
+}
+h1 {
+    margin-right: 170px;
+    margin-left: 170px;
+    text-align: center;
+    vertical-align: middle;
+}
