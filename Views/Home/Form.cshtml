@@ -1,4 +1,5 @@
-﻿<head>
+﻿@model TPLOCAL1.Models.DonnéesModel
+<head>
 	<title>HN-TP LOCAL</title>
 	<link rel="stylesheet" href="~/resources/Form.css" />
 
@@ -18,16 +19,23 @@
 	</nav>
 	<section>
 		<form action="/Home/ValidationFormulaire" method="post">
+			<div asp-validation-summary="All" class="text-danger"></div>
 			<!-- Table d'informations personnelles -->
 			<table>
 				<caption>Informations personelles</caption>
 				<tr>
 					<th>Nom</th>
-					<td><input type="text" name="Nom" required/></td>
+					<td>
+						<input type="text" asp-for="Nom" required />
+                        <span asp-validation-for="Nom" class="text-danger"></span>
+                    </td>
 				</tr>
 				<tr>
 					<th>Prénom</th>
-					<td><input type="text" name="Prenom" required /></td>
+					<td>
+						<input type="text" asp-for="Prenom" required />
+                        <span asp-validation-for="Prenom" class="text-danger"></span>
+                    </td>
 				</tr>
 				<tr>
 					<th>Genre</th>
@@ -42,20 +50,30 @@
 				</tr>
 				<tr>
 					<th>Adresse</th>
-					<td><input type="text" name="Adresse" required /></td>
+					<td>
+						<input type="text" asp-for="Adresse" required />
+						<span asp-validation-for="Adresse" class="text-danger"></span>
+					</td>
 				</tr>
 				<tr>
 					<th>Code postal</th>
-					<td><input type="text" name="CodePostal" inputmode="numeric" pattern="\d{5}"
-						maxlength="5" required /></td>
+					<td><input type="text" asp-for="CodePostal" inputmode="numeric" pattern="\d{5}"
+						maxlength="5" required />
+						<span asp-validation-for="CodePostal" class="text-danger"></span>
+
+					</td>
 				</tr>
 				<tr>
 					<th>Ville</th>
-					<td><input type="text" name="Ville" required /></td>
+					<td><input type="text" asp-for="Ville" required />
+                        <span asp-validation-for="Ville" class="text-danger"></span>
+                    </td>
 				</tr>
 				<tr>
 					<th>Adresse email</th>
-					<td><input type="email" name="Email" required /></td>
+					<td><input type="email" asp-for="Email" required />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </td>	
 				</tr>
 			</table>
 
