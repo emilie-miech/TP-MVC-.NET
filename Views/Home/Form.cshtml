@@ -1,0 +1,62 @@
+﻿<head>
+	<title>HN-TP LOCAL</title>
+	<link rel="stylesheet" href="~/resources/Form.css" />
+
+</head>
+<body>
+
+	<header>
+		<img src="~/resources/GroupeHN.png" class="image" alt="Groupe HN" />
+		<h1>Formulaire TP HN avis</h1>
+	</header>
+
+	<nav>
+		<ul>
+			<li><a href="/Home/Index">Acceuil</a></li>
+			<li><a href="/Home/Index/Form">Avis list</a></li>
+		</ul>
+	</nav>
+	<section>
+		<form>
+			<table>
+				<caption>Informations personelles</caption>
+				<tr>
+					<th>Nom</th>
+					<td><input type="text" name="Nom" required/></td>
+				</tr>
+				<tr>
+					<th>Prénom</th>
+					<td><input type="text" name="Prenom" /></td>
+				</tr>
+				<tr>
+					<th>Genre</th>
+					<td>
+						<select name="Genre">
+                            <option value="">--Sélectionner un sexe--</option>
+							<option value="homme">Homme</option>
+							<option value="femme">Femme</option>
+							<option value="autre">Autre</option>
+					</td>
+				</tr>
+				<tr>
+					<th>Adresse</th>
+					<td><input type="text" name="Adresse" /></td>
+				</tr>
+				<tr>
+					<th>Code postal</th>
+					<td><input type="text" name="CodePostal" inputmode="numeric" pattern="\d{5}"
+						maxlength="5" /></td>
+				</tr>
+				<tr>
+					<th>Ville</th>
+					<td><input type="text" name="Ville" /></td>
+				</tr>
+				<tr>
+					<th>Adresse email</th>
+					<td><input type="email" name="Email" /></td>
+				</tr>
+			</table>
+		</form>
+
+	</section>
+</body>
