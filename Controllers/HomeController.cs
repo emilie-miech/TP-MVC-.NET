@@ -14,7 +14,7 @@ namespace TPLOCAL1.Controllers
         public ActionResult Index(string id)
         {
             if (string.IsNullOrWhiteSpace(id))
-                //retourn to the Index view (see routing in Program.cs)
+                //return to the Index view (see routing in Program.cs)
                 return View();
             else
             {
@@ -26,9 +26,9 @@ namespace TPLOCAL1.Controllers
                         return View(id);
                     case "Form":
                         //TODO : call the Form view with data model empty
-                        return View(id);
+                        return View(id, new DonnéesModel());
                     default:
-                        //retourn to the Index view (see routing in Program.cs)
+                        //return to the Index view (see routing in Program.cs)
                         return View();
                 }
             }
@@ -37,12 +37,17 @@ namespace TPLOCAL1.Controllers
 
         //methode to send datas from form to validation page
         [HttpPost]
-        public ActionResult ValidationFormulaire(/*model*/)
+        public ActionResult ValidationFormulaire(DonnéesModel model)
         {
             //TODO : test if model's fields are set
             //if not, display an error message and stay on the form page
             //else, call ValidationForm with the datas set by the user
-            return null;
+            if (!ModelState.IsValid)
+            {
+                //return to the form view with the model to display error messages
+                return View("Form", model);
+            }
+            return View("ValidationFormulaire", model);
 
         }
     }

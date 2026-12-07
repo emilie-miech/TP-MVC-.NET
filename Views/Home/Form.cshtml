@@ -12,12 +12,13 @@
 
 	<nav>
 		<ul>
-			<li><a href="/Home/Index">Acceuil</a></li>
-			<li><a href="/Home/Index/Form">Avis list</a></li>
+			<li><a href="/Home/Index">Accueil</a></li>
+			<li><a href="/Home/Index/OpinionList">Liste des avis</a></li>
 		</ul>
 	</nav>
 	<section>
-		<form>
+		<form action="/Home/ValidationFormulaire" method="post">
+			<!-- Table d'informations personnelles -->
 			<table>
 				<caption>Informations personelles</caption>
 				<tr>
@@ -26,37 +27,73 @@
 				</tr>
 				<tr>
 					<th>Prénom</th>
-					<td><input type="text" name="Prenom" /></td>
+					<td><input type="text" name="Prenom" required /></td>
 				</tr>
 				<tr>
 					<th>Genre</th>
 					<td>
-						<select name="Genre">
-                            <option value="">--Sélectionner un sexe--</option>
+						<select name="Genre" required>
+                            <option value="">Sélectionner un sexe</option>
 							<option value="homme">Homme</option>
 							<option value="femme">Femme</option>
 							<option value="autre">Autre</option>
+						</select>
 					</td>
 				</tr>
 				<tr>
 					<th>Adresse</th>
-					<td><input type="text" name="Adresse" /></td>
+					<td><input type="text" name="Adresse" required /></td>
 				</tr>
 				<tr>
 					<th>Code postal</th>
 					<td><input type="text" name="CodePostal" inputmode="numeric" pattern="\d{5}"
-						maxlength="5" /></td>
+						maxlength="5" required /></td>
 				</tr>
 				<tr>
 					<th>Ville</th>
-					<td><input type="text" name="Ville" /></td>
+					<td><input type="text" name="Ville" required /></td>
 				</tr>
 				<tr>
 					<th>Adresse email</th>
-					<td><input type="email" name="Email" /></td>
+					<td><input type="email" name="Email" required /></td>
 				</tr>
 			</table>
-		</form>
 
+			<!-- Table d'informations sur la formation-->
+			<table>
+				<caption>Informations sur la formation</caption>
+				<tr>
+					<th>Date de début de la formation</th>
+					<td><input type="date" name="DateDebutFormation" required /></td>
+				</tr>
+				<tr>
+					<th>Type de formation</th>
+					<td>
+						<select name="TypeFormation" required>
+							<option value="">Sélectionner une formation</option>
+							<option value="cobol">Formation Cobol</option>
+							<option value="objet">Formation par objet</option>
+							<option value="doubleCompetence">Formation à double compétence</option>
+						</select>
+					</td>
+				</tr>
+				
+			</table>
+
+			<!-- Table avis sur la formation-->
+			<table>
+				<caption>Avis sur la formation</caption>
+				<tr>
+					<th>Formation Cobol</th>
+					<td><input type="text" name="FormationCobol" required /></td>
+				</tr>
+				<tr>
+					<th>Formation C#</th>
+					<td><input type="text" name="FormationCSharp" required /></td>
+				</tr>
+
+			</table>
+            <button type="submit" class="btn btn-primary">Valider</button>
+		</form>
 	</section>
 </body>
