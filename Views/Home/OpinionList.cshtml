@@ -1,4 +1,5 @@
-﻿<head>
+﻿@model List<TPLOCAL1.Models.Opinion>
+<head>
 	<title>HN-TP LOCAL</title>
 	<link rel="stylesheet" href="~/resources/Index.css" />
 
@@ -18,11 +19,27 @@
 	</nav>
 	<section>
 		<table>
+			<caption>Liste</caption>
 			<tr>
                 <th>Nom</th>
                 <th>Prénom</th>
                 <th>Avis donné</th>
-			</tr>
+				@foreach (var avis in Model)
+				{
+				<tr>
+					<td>@avis.LastName</td>
+					<td>@avis.FirstName</td>	
+						@if (avis.OpinionGiven == "O")
+						{
+							<td class= "avis-oui">Oui</td>
+						}
+						else
+						{
+							<td class="avis-non">Non</td>
+							}
+				</tr>
+				}
+
 		</table>
 	</section>
 </body>

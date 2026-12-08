@@ -23,7 +23,9 @@ namespace TPLOCAL1.Controllers
                 {
                     case "OpinionList":
                         //TODO : code reading of the xml files provide
-                        return View(id);
+                        OpinionList ListeAvis = new OpinionList();
+                        List<Opinion> listeAvis = ListeAvis.GetAvis("C:\\Users\\33781\\source\\repos\\TPLOCAL1-base\\XlmFile\\DataAvis.xml");            
+                        return View(id, listeAvis);
                     case "Form":
                         //TODO : call the Form view with data model empty
                         return View(id, new DonnéesModel());
