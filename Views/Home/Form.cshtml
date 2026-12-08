@@ -1,7 +1,7 @@
 ﻿@model TPLOCAL1.Models.DonnéesModel
 <head>
 	<title>HN-TP LOCAL</title>
-	<link rel="stylesheet" href="~/resources/Form.css" />
+	<link rel="stylesheet" href="~/resources/Index.css" />
 
 </head>
 <body>
@@ -19,60 +19,60 @@
 	</nav>
 	<section>
 		<form action="/Home/ValidationFormulaire" method="post">
-			<div asp-validation-summary="All" class="text-danger"></div>
+
 			<!-- Table d'informations personnelles -->
 			<table>
 				<caption>Informations personelles</caption>
 				<tr>
 					<th>Nom</th>
 					<td>
-						<input type="text" asp-for="Nom" required />
-                        <span asp-validation-for="Nom" class="text-danger"></span>
+						<input type="text" asp-for="Nom" />
+                        <span asp-validation-for="Nom" ></span>
                     </td>
 				</tr>
 				<tr>
 					<th>Prénom</th>
 					<td>
-						<input type="text" asp-for="Prenom" required />
-                        <span asp-validation-for="Prenom" class="text-danger"></span>
+						<input type="text" asp-for="Prenom" />
+                        <span asp-validation-for="Prenom" ></span>
                     </td>
 				</tr>
 				<tr>
 					<th>Genre</th>
 					<td>
-						<select name="Genre" required>
+						<select asp-for="Genre">
                             <option value="">Sélectionner un sexe</option>
 							<option value="homme">Homme</option>
 							<option value="femme">Femme</option>
 							<option value="autre">Autre</option>
 						</select>
+						<span asp-validation-for="Genre" ></span>
 					</td>
 				</tr>
 				<tr>
 					<th>Adresse</th>
 					<td>
-						<input type="text" asp-for="Adresse" required />
-						<span asp-validation-for="Adresse" class="text-danger"></span>
+						<input type="text" asp-for="Adresse" />
+						<span asp-validation-for="Adresse" ></span>
 					</td>
 				</tr>
 				<tr>
 					<th>Code postal</th>
-					<td><input type="text" asp-for="CodePostal" inputmode="numeric" pattern="\d{5}"
-						maxlength="5" required />
-						<span asp-validation-for="CodePostal" class="text-danger"></span>
+					<td><input type="text" asp-for="CodePostal" inputmode="numeric" maxlength="5" />
+						<span asp-validation-for="CodePostal" ></span>
 
 					</td>
 				</tr>
 				<tr>
 					<th>Ville</th>
-					<td><input type="text" asp-for="Ville" required />
-                        <span asp-validation-for="Ville" class="text-danger"></span>
+					<td><input type="text" asp-for="Ville" />
+                        <span asp-validation-for="Ville" ></span>
                     </td>
 				</tr>
 				<tr>
 					<th>Adresse email</th>
-					<td><input type="email" asp-for="Email" required />
-                        <span asp-validation-for="Email" class="text-danger"></span>
+					<td><input type="text" asp-for="Email" />
+                        <span asp-validation-for="Email"></span>
                     </td>	
 				</tr>
 			</table>
@@ -82,17 +82,21 @@
 				<caption>Informations sur la formation</caption>
 				<tr>
 					<th>Date de début de la formation</th>
-					<td><input type="date" name="DateDebutFormation" required /></td>
+					<td>
+						<input type="date" asp-for="DateDebutFormation" max="2021-01-01" />
+						<span asp-validation-for="DateDebutFormation"></span>
+					</td>
 				</tr>
 				<tr>
 					<th>Type de formation</th>
 					<td>
-						<select name="TypeFormation" required>
+						<select asp-for="TypeFormation">
 							<option value="">Sélectionner une formation</option>
 							<option value="cobol">Formation Cobol</option>
 							<option value="objet">Formation par objet</option>
 							<option value="doubleCompetence">Formation à double compétence</option>
 						</select>
+						<span asp-validation-for="TypeFormation"></span>
 					</td>
 				</tr>
 				
@@ -103,11 +107,17 @@
 				<caption>Avis sur la formation</caption>
 				<tr>
 					<th>Formation Cobol</th>
-					<td><input type="text" name="FormationCobol" required /></td>
+					<td>
+						<input type="text" asp-for="FormationCobol" />
+						<span asp-validation-for="FormationCobol"></span>
+					</td>
 				</tr>
 				<tr>
 					<th>Formation C#</th>
-					<td><input type="text" name="FormationCSharp" required /></td>
+					<td>
+						<input type="text" asp-for="FormationCSharp" />
+						<span asp-validation-for="FormationCSharp" ></span>
+					</td>
 				</tr>
 
 			</table>
