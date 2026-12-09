@@ -26,14 +26,14 @@
 				<tr>
 					<th>Nom</th>
 					<td>
-						<input type="text" asp-for="Nom" />
+						<input type="text" asp-for="Nom" placeholder="Entrez votre nom"/>
                         <span asp-validation-for="Nom" ></span>
                     </td>
 				</tr>
 				<tr>
 					<th>Prénom</th>
 					<td>
-						<input type="text" asp-for="Prenom" />
+						<input type="text" asp-for="Prenom" placeholder="Entrez votre prénom"/>
                         <span asp-validation-for="Prenom" ></span>
                     </td>
 				</tr>
@@ -58,7 +58,7 @@
 				</tr>
 				<tr>
 					<th>Code postal</th>
-					<td><input type="text" asp-for="CodePostal" inputmode="numeric" maxlength="5" />
+					<td><input type="text" asp-for="CodePostal" inputmode="numeric" maxlength="5" placeholder="exemple : 75001"/>
 						<span asp-validation-for="CodePostal" ></span>
 
 					</td>
@@ -71,7 +71,7 @@
 				</tr>
 				<tr>
 					<th>Adresse email</th>
-					<td><input type="text" asp-for="Email" />
+					<td><input type="text" asp-for="Email" placeholder="email@exemple.com"/>
                         <span asp-validation-for="Email"></span>
                     </td>	
 				</tr>
@@ -108,14 +108,14 @@
 				<tr>
 					<th>Formation Cobol</th>
 					<td>
-						<input type="text" asp-for="FormationCobol" />
+						<textarea asp-for="FormationCobol" placeholder="Votre avis sur la formation"></textarea>
 						<span asp-validation-for="FormationCobol"></span>
 					</td>
 				</tr>
 				<tr>
 					<th>Formation C#</th>
 					<td>
-						<input type="text" asp-for="FormationCSharp" />
+						<textarea asp-for="FormationCSharp" placeholder="Votre avis sur la formation"></textarea>
 						<span asp-validation-for="FormationCSharp" ></span>
 					</td>
 				</tr>
