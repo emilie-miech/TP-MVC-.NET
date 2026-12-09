@@ -1,6 +1,4 @@
-﻿
-
-.image {
+﻿.image {
     width: 150px;
     height: 150px;
     display: inline-block;
@@ -28,7 +26,7 @@ a {
     color: chocolate;
 }
 section {
-    margin-left: 170px;
+    margin-left: 100px;
 
 }
 table {
@@ -54,4 +52,13 @@ span {
 .avis-non {
     color: white;
     background-color: red;
+}
+.validation {
+    color: forestgreen;
+}
+input, 
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
 }

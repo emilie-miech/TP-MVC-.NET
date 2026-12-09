@@ -1,0 +1,40 @@
+﻿@{
+	string vue = ViewContext.RouteData.Values["id"]?.ToString() ?? "";
+}
+<head>
+    <title>HN-TP LOCAL</title>
+	<link rel="stylesheet" href="~/resources/Index.css" />
+
+</head>
+<body>
+
+	<header>
+		<img src="~/resources/GroupeHN.png" class="image" alt="Groupe HN" />
+		<h1>@ViewData["Title"]</h1>
+	</header>
+
+	<nav>
+		<ul>
+			@if (vue == "Form")
+			{
+				<li><a href="/Home/Index">Accueil</a></li>
+				<li><a href="/Home/Index/OpinionList">Liste des avis</a></li>
+			}
+			else if (vue == "OpinionList")
+			{
+				<li><a href="/Home/Index">Accueil</a></li>
+				<li><a href="/Home/Index/Form">Formulaire</a></li>
+			}
+			else
+			{
+				<li><a href="/Home/Index/Form">Formulaire</a></li>
+				<li><a href="/Home/Index/OpinionList">Liste des avis</a></li>
+			}
+
+
+        </ul>
+ 	</nav>
+	<section>
+		@RenderBody()
+	</section>
+</body>
